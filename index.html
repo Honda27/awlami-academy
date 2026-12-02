@@ -127,7 +127,7 @@ function progress(cid){var p=store('p_'+cid)||{};return p;}
 
 /* ---------- الرئيسية ---------- */
 function home(){
-  var h='<header><div class="brand">AWLAMY ACADEMY</div><h1>أكاديمية أولامي</h1><p>كورسات قصيرة مجانية — اخلص الكورس وعدّي الاختبار وخد شهادة باسمك</p></header>';
+  var h='<header><div class="brand">AWLAMY ACADEMY</div><h1>أكاديمية أولامي</h1><p>كورسات قصيرة مجانية — اخلص الكورس وعدّي الاختبار وخد شهادة إتمام باسمك</p></header>';
   COURSES.forEach(function(c){
     var p=progress(c.id), done=p.done||0, total=c.lessons.length, passed=!!p.passed;
     h+='<a class="card ccard" href="#c='+c.id+'"><h2>'+esc(c.title)+'</h2><p>'+esc(c.desc)+'</p>'+
@@ -135,7 +135,7 @@ function home(){
        (passed?'<span class="tag" style="color:#8fe3a0">مكتمل ✓</span>':(done?'<span class="tag">'+done+'/'+total+'</span>':''))+
        '</div><div class="bar"><i style="width:'+Math.round((passed?total:done)/total*100)+'%"></i></div></a>';
   });
-  h+='<div class="hint">الشهادة تتولّد على جهازك مباشرة — بدون تسجيل وبدون إرسال أي بيانات.</div>';
+  h+='<div class="hint">الشهادة تتولّد على جهازك مباشرة — بدون تسجيل وبدون إرسال أي بيانات. وهي شهادة إتمام من أولامي، مش شهادة معتمدة رسمياً.</div>';
   app.innerHTML=h;
 }
 
@@ -242,6 +242,7 @@ function drawCert(c,name){
   x.fillStyle='#9a9aa4'; x.font='400 26px Tahoma,Arial';
   x.fillText('بتاريخ '+today,600,640);
   x.fillText('رقم الشهادة: '+serial,600,690);
+  x.fillStyle='#8a8a94'; x.font='400 22px Tahoma,Arial'; x.fillText('شهادة إتمام من أولامي — وليست شهادة معتمدة رسمياً',600,730);
   x.fillStyle='#f0cf6a'; x.font='700 30px Tahoma,Arial'; x.fillText('by H O N D A',600,775);
   area.innerHTML='';
   area.appendChild(cv);
